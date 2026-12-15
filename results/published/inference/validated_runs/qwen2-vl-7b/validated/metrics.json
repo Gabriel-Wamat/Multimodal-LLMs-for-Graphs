@@ -1,0 +1,440 @@
+{
+  "n": 58607,
+  "outputs": {
+    "input_tokens_max": 1773,
+    "output_tokens_mean": 3.8925725595918577,
+    "stop_eos_share": 0.9998976231508182
+  },
+  "protocol_digest": "f06d0f9f0b253a84aabd7d3171ea148521b182fd5e2ca8f1c3b2c3f0695840d5",
+  "repo_id": "Qwen/Qwen2-VL-7B-Instruct",
+  "revision": "eed13092ef92e448dd6875b2a00151bd3f7db0ac",
+  "scorers": {
+    "graficos-v2-pt-v1": {
+      "bootstrap": {
+        "contrastive_ci95": [
+          0.3572,
+          0.3876
+        ],
+        "overall_ci95": [
+          0.4629017415902662,
+          0.4747926408847322
+        ],
+        "repeats": 2000,
+        "seed": 20261211,
+        "strata": [
+          "tipo",
+          "faixa"
+        ],
+        "unit": "par"
+      },
+      "by_group": {
+        "faixa": {
+          "difícil": {
+            "accuracy": 0.44200319768941154,
+            "correct": 8570,
+            "n": 19389
+          },
+          "fácil": {
+            "accuracy": 0.4904319577686412,
+            "correct": 9662,
+            "n": 19701
+          },
+          "média": {
+            "accuracy": 0.4737408413178255,
+            "correct": 9246,
+            "n": 19517
+          }
+        },
+        "formato": {
+          "ano": {
+            "accuracy": 0.49760479041916167,
+            "correct": 831,
+            "n": 1670
+          },
+          "categoria": {
+            "accuracy": 0.6012618949110468,
+            "correct": 5813,
+            "n": 9668
+          },
+          "faixa": {
+            "accuracy": 0.05339105339105339,
+            "correct": 37,
+            "n": 693
+          },
+          "lista": {
+            "accuracy": 0.4043062200956938,
+            "correct": 338,
+            "n": 836
+          },
+          "número": {
+            "accuracy": 0.339117097253511,
+            "correct": 7075,
+            "n": 20863
+          },
+          "número inteiro": {
+            "accuracy": 0.4651253308422855,
+            "correct": 5975,
+            "n": 12846
+          },
+          "número ou não há": {
+            "accuracy": 0.5665684436110368,
+            "correct": 2115,
+            "n": 3733
+          },
+          "opção": {
+            "accuracy": 0.21428571428571427,
+            "correct": 138,
+            "n": 644
+          },
+          "sim/não": {
+            "accuracy": 0.7154750244857982,
+            "correct": 4383,
+            "n": 6126
+          },
+          "sobe/cai": {
+            "accuracy": 0.6115107913669064,
+            "correct": 510,
+            "n": 834
+          },
+          "sobe/cai/não muda": {
+            "accuracy": 0.37896253602305474,
+            "correct": 263,
+            "n": 694
+          }
+        },
+        "nivel": {
+          "N1": {
+            "accuracy": 0.5530149997851034,
+            "correct": 12867,
+            "n": 23267
+          },
+          "N2": {
+            "accuracy": 0.4995994231693639,
+            "correct": 9354,
+            "n": 18723
+          },
+          "N3": {
+            "accuracy": 0.31636276102786304,
+            "correct": 5257,
+            "n": 16617
+          }
+        },
+        "score_reason": {
+          "exact": {
+            "accuracy": 0.5504288939051919,
+            "correct": 18288,
+            "n": 33225
+          },
+          "invalid_format": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 786
+          },
+          "invalid_number": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 941
+          },
+          "not_applicable": {
+            "accuracy": 0.8559322033898306,
+            "correct": 1616,
+            "n": 1888
+          },
+          "numeric": {
+            "accuracy": 0.3479579179491891,
+            "correct": 7574,
+            "n": 21767
+          }
+        },
+        "tipo": {
+          "Barras": {
+            "accuracy": 0.529126213592233,
+            "correct": 2725,
+            "n": 5150
+          },
+          "Barras agrupadas": {
+            "accuracy": 0.6808073257335078,
+            "correct": 3643,
+            "n": 5351
+          },
+          "Barras empilhadas": {
+            "accuracy": 0.6215766099185789,
+            "correct": 3359,
+            "n": 5404
+          },
+          "Boxplot": {
+            "accuracy": 0.4846835953244659,
+            "correct": 2405,
+            "n": 4962
+          },
+          "Dispersão": {
+            "accuracy": 0.3126704686337714,
+            "correct": 1261,
+            "n": 4033
+          },
+          "Dispersão com grupos": {
+            "accuracy": 0.46035751840168243,
+            "correct": 2189,
+            "n": 4755
+          },
+          "Histograma": {
+            "accuracy": 0.26933158584534733,
+            "correct": 1233,
+            "n": 4578
+          },
+          "Linhas": {
+            "accuracy": 0.48521668691778047,
+            "correct": 2396,
+            "n": 4938
+          },
+          "Mapa de calor": {
+            "accuracy": 0.4047135310849248,
+            "correct": 1992,
+            "n": 4922
+          },
+          "Pizza": {
+            "accuracy": 0.47946570972886765,
+            "correct": 2405,
+            "n": 5016
+          },
+          "Radar": {
+            "accuracy": 0.36728806036395917,
+            "correct": 1655,
+            "n": 4506
+          },
+          "Área empilhada": {
+            "accuracy": 0.4437099358974359,
+            "correct": 2215,
+            "n": 4992
+          }
+        }
+      },
+      "contrastive": {
+        "accuracy": 0.3724,
+        "correct": 931,
+        "n": 2500
+      },
+      "graph_macro_accuracy": 0.46117504606504606,
+      "overall": {
+        "accuracy": 0.4688518436364257,
+        "correct": 27478,
+        "n": 58607
+      },
+      "scorer": "graficos-v2-pt-v1"
+    },
+    "graficos-v2-pt-v21": {
+      "bootstrap": {
+        "contrastive_ci95": [
+          0.3572,
+          0.3884
+        ],
+        "overall_ci95": [
+          0.4633493116801146,
+          0.4752433058921784
+        ],
+        "repeats": 2000,
+        "seed": 20261211,
+        "strata": [
+          "tipo",
+          "faixa"
+        ],
+        "unit": "par"
+      },
+      "by_group": {
+        "faixa": {
+          "difícil": {
+            "accuracy": 0.44267368095311777,
+            "correct": 8583,
+            "n": 19389
+          },
+          "fácil": {
+            "accuracy": 0.49088878737119945,
+            "correct": 9671,
+            "n": 19701
+          },
+          "média": {
+            "accuracy": 0.47394579084900346,
+            "correct": 9250,
+            "n": 19517
+          }
+        },
+        "formato": {
+          "ano": {
+            "accuracy": 0.49760479041916167,
+            "correct": 831,
+            "n": 1670
+          },
+          "categoria": {
+            "accuracy": 0.6012618949110468,
+            "correct": 5813,
+            "n": 9668
+          },
+          "faixa": {
+            "accuracy": 0.08080808080808081,
+            "correct": 56,
+            "n": 693
+          },
+          "lista": {
+            "accuracy": 0.4043062200956938,
+            "correct": 338,
+            "n": 836
+          },
+          "número": {
+            "accuracy": 0.33921296074390067,
+            "correct": 7077,
+            "n": 20863
+          },
+          "número inteiro": {
+            "accuracy": 0.4651253308422855,
+            "correct": 5975,
+            "n": 12846
+          },
+          "número ou não há": {
+            "accuracy": 0.5665684436110368,
+            "correct": 2115,
+            "n": 3733
+          },
+          "opção": {
+            "accuracy": 0.21739130434782608,
+            "correct": 140,
+            "n": 644
+          },
+          "sim/não": {
+            "accuracy": 0.7154750244857982,
+            "correct": 4383,
+            "n": 6126
+          },
+          "sobe/cai": {
+            "accuracy": 0.6139088729016786,
+            "correct": 512,
+            "n": 834
+          },
+          "sobe/cai/não muda": {
+            "accuracy": 0.3804034582132565,
+            "correct": 264,
+            "n": 694
+          }
+        },
+        "nivel": {
+          "N1": {
+            "accuracy": 0.5539175656509219,
+            "correct": 12888,
+            "n": 23267
+          },
+          "N2": {
+            "accuracy": 0.4997596539016183,
+            "correct": 9357,
+            "n": 18723
+          },
+          "N3": {
+            "accuracy": 0.3164831196966962,
+            "correct": 5259,
+            "n": 16617
+          }
+        },
+        "score_reason": {
+          "exact": {
+            "accuracy": 0.5503561446217654,
+            "correct": 18312,
+            "n": 33273
+          },
+          "invalid_format": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 738
+          },
+          "invalid_number": {
+            "accuracy": 0.0,
+            "correct": 0,
+            "n": 939
+          },
+          "not_applicable": {
+            "accuracy": 0.8559322033898306,
+            "correct": 1616,
+            "n": 1888
+          },
+          "numeric": {
+            "accuracy": 0.3480178235104966,
+            "correct": 7576,
+            "n": 21769
+          }
+        },
+        "tipo": {
+          "Barras": {
+            "accuracy": 0.529126213592233,
+            "correct": 2725,
+            "n": 5150
+          },
+          "Barras agrupadas": {
+            "accuracy": 0.6808073257335078,
+            "correct": 3643,
+            "n": 5351
+          },
+          "Barras empilhadas": {
+            "accuracy": 0.6215766099185789,
+            "correct": 3359,
+            "n": 5404
+          },
+          "Boxplot": {
+            "accuracy": 0.4846835953244659,
+            "correct": 2405,
+            "n": 4962
+          },
+          "Dispersão": {
+            "accuracy": 0.3126704686337714,
+            "correct": 1261,
+            "n": 4033
+          },
+          "Dispersão com grupos": {
+            "accuracy": 0.46098843322818084,
+            "correct": 2192,
+            "n": 4755
+          },
+          "Histograma": {
+            "accuracy": 0.27391874180865006,
+            "correct": 1254,
+            "n": 4578
+          },
+          "Linhas": {
+            "accuracy": 0.48562170919400566,
+            "correct": 2398,
+            "n": 4938
+          },
+          "Mapa de calor": {
+            "accuracy": 0.4047135310849248,
+            "correct": 1992,
+            "n": 4922
+          },
+          "Pizza": {
+            "accuracy": 0.47946570972886765,
+            "correct": 2405,
+            "n": 5016
+          },
+          "Radar": {
+            "accuracy": 0.36728806036395917,
+            "correct": 1655,
+            "n": 4506
+          },
+          "Área empilhada": {
+            "accuracy": 0.4437099358974359,
+            "correct": 2215,
+            "n": 4992
+          }
+        }
+      },
+      "contrastive": {
+        "accuracy": 0.3728,
+        "correct": 932,
+        "n": 2500
+      },
+      "graph_macro_accuracy": 0.4616385425685426,
+      "overall": {
+        "accuracy": 0.46929547664954696,
+        "correct": 27504,
+        "n": 58607
+      },
+      "scorer": "graficos-v2-pt-v21"
+    }
+  },
+  "slug": "qwen2-vl-7b"
+}

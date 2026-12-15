@@ -1,0 +1,25 @@
+{
+  "created_unix_s": 1797122945.2985895,
+  "protocol_digest": "8cf6f51845050b28c1622493fe5857c4d9ed65d0bdd786e545559c2fd781c30e",
+  "scientific": {
+    "campaign": "apuana-v21",
+    "engine": "transformers-sealed-v2-batch1",
+    "gpu_class": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "items_sha256": "61e1225a8f7f38fac929c64c57bf44def9eeb4d56209941ef5a733a6d4b8c089",
+    "prompt": {
+      "formats": {
+        "faixa": "faixa no formato X a Y",
+        "lista": "lista de nomes separados por vírgula, na ordem pedida",
+        "opção": "apenas um dos valores citados na pergunta"
+      },
+      "sha256": "2aaf774299126763b3507b52fab63e9906218c92a1d974149d3692df980cb688",
+      "template": "{question}\nResponda diretamente em português. Formato da resposta: {fmt}.",
+      "version": "v21"
+    },
+    "python": "envs/custom/bin/python",
+    "repo_id": "lmms-lab/LLaVA-OneVision-1.5-8B-Instruct",
+    "revision": "e137910552d616eb0f7305147ca054311a90c542"
+  }
+}

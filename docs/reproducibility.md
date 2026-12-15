@@ -8,9 +8,11 @@ A CI usa dados artificiais nos testes e não baixa os pesos completos. Verifica�
 
 ## O que é publicado
 
+Consulte a [consolidação das duas campanhas](resultados.md) para os CSVs e a planilha de resultados. Os [geradores](../datasets/README.md) incluem oito imagens de exemplo.
+
 Código de dados/modelos/avaliação/treino, configurações de protocolo, hashes esperados dos checkpoints, testes, lançadores, notebooks sem outputs e o resumo numérico portátil em `results/published/`.
 
-Não são publicados os CSVs recebidos, gabaritos completos, planilhas, PNGs de entrada, checkpoints, ambientes, tokens, configurações pessoais, logs, previsões brutas, snapshots de fonte das execuções ou registros com caminhos de máquinas. Eles permanecem nas áreas de trabalho ignoradas pelo Git. A publicação não altera o conteúdo de arquivos históricos usados para verificar hashes.
+Não são publicados os CSVs recebidos, gabaritos completos, planilhas de entrada, coleções completas de PNGs, checkpoints, ambientes, tokens, configurações pessoais, logs, previsões brutas, snapshots de fonte das execuções ou registros com caminhos de máquinas. Eles permanecem nas áreas de trabalho ignoradas pelo Git. A publicação não altera o conteúdo de arquivos históricos usados para verificar hashes.
 
 O resumo publicado contém IDs de execução, versões de corretor, denominadores e hashes de previsões de origem, sem expor seus caminhos absolutos. Esses hashes registram a linhagem, mas sem o pacote original não permitem reproduzir integralmente os números. Os dados originais não têm URL pública de distribuição definida neste projeto.
 

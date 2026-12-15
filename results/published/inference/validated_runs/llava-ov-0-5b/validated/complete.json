@@ -1,0 +1,7 @@
+{
+  "metrics_sha256": "3fae84d815ef060d3d0ead5be8b6e274638d74b019e30b9300a0d0a138b0997f",
+  "predictions_sha256": "f41da3ecb4c4f9c67eff9bae4d764da088c6edce23bde0dfcda1e6865692a88d",
+  "scores_sha256": "f2973a4426fce2670710c13e95967031e13537516ec5d8911728ef4c0c950a46",
+  "slug": "llava-ov-0-5b",
+  "validated_unix_s": 1797051816.8664799
+}

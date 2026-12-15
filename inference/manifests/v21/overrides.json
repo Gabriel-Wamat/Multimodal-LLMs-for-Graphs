@@ -1,0 +1,81 @@
+{
+  "llava-ov-7b": {
+    "args": [
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.93"
+    ]
+  },
+  "llava-ov-72b": {
+    "args": [
+      "--tensor-parallel-size",
+      "2",
+      "--max-model-len",
+      "16384",
+      "--gpu-memory-utilization",
+      "0.965",
+      "--max-num-batched-tokens",
+      "2048",
+      "--max-num-seqs",
+      "64"
+    ]
+  },
+  "llava-1-5-7b": {
+    "args": [
+      "--max-model-len",
+      "4096",
+      "--gpu-memory-utilization",
+      "0.93"
+    ]
+  },
+  "llava-next-7b": {
+    "args": [
+      "--max-model-len",
+      "4096",
+      "--gpu-memory-utilization",
+      "0.93"
+    ]
+  },
+  "llava-1-5-13b": {
+    "args": [
+      "--max-model-len",
+      "4096",
+      "--gpu-memory-utilization",
+      "0.92"
+    ]
+  },
+  "llava-next-13b": {
+    "args": [
+      "--max-model-len",
+      "4096",
+      "--gpu-memory-utilization",
+      "0.92"
+    ]
+  },
+  "llava-next-34b": {
+    "args": [
+      "--max-model-len",
+      "4096",
+      "--gpu-memory-utilization",
+      "0.95",
+      "--max-num-batched-tokens",
+      "4096",
+      "--max-num-seqs",
+      "128"
+    ]
+  },
+  "qwen3-vl-8b": {
+    "classes": [
+      "5090",
+      "A100"
+    ],
+    "min_mem_gib": 30,
+    "args": [
+      "--max-model-len",
+      "8192",
+      "--gpu-memory-utilization",
+      "0.92"
+    ]
+  }
+}

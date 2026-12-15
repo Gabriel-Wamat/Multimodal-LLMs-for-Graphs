@@ -1,0 +1,13 @@
+/data/
+/envs/
+/logs/
+/runs/
+/reports/
+/profiles/
+/.v2-cache/
+/manifests/*
+!/manifests/registry.json
+!/manifests/v21/
+/manifests/v21/*
+!/manifests/v21/overrides.json
+!/manifests/v21/plan.snapshot.json

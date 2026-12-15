@@ -1,5 +1,11 @@
 # Resultados publicados
 
+**Consolidação de 14/12/2026** · [Planilha](resultados.xlsx) · [Treino](training/protocolos.csv) · [Épocas](training/epocas.csv) · [Inferência](inference/modelos.csv) · [Método e verificação](../../docs/resultados.md)
+
+Os arquivos em `training/` e `inference/` reúnem as execuções mais recentes deste recorte. As seções abaixo registram análises históricas com cobertura e datas próprias.
+
+## Registro histórico
+
 Snapshot das evidências coletadas em **03/11/2026**, publicado com o código. Não é o estado ao vivo do cluster. O arquivo [`summary.json`](summary.json) guarda os numeradores, denominadores, versões de correção e hashes das previsões de origem; as respostas e os pacotes privados de execução não são distribuídos aqui.
 
 ## Piloto por pergunta

@@ -1,5 +1,7 @@
 """Check the reviewed Git file set for private artifacts, notebook outputs and broken links."""
 import argparse
+from io import BytesIO
+from zipfile import ZipFile, BadZipFile
 import json
 from pathlib import Path
 import re
@@ -27,6 +29,20 @@ def check_file(name, content, root=ROOT):
         issues.append('generated local directory')
     if p.name.startswith('.env') and p.name != '.env.example':
         issues.append('environment secrets file')
+    if name == 'results/published/resultados.xlsx':
+        try:
+            with ZipFile(BytesIO(content)) as book:
+                if sum(t.file_size for t in book.infolist()) > 8 * 1024 * 1024:
+                    return issues + ['oversized workbook']
+                for part in book.namelist():
+                    if not part.endswith(('.xml', '.rels')) or 'externalLinks' in part:
+                        return issues + ['unexpected workbook attachment']
+                    xml = book.read(part).decode('utf-8')
+                    if any(pattern.search(xml) for pattern in (TOKEN, PERSONAL_PATH, PRIVATE_IP)) or 'TargetMode="External"' in xml:
+                        return issues + ['sensitive workbook content']
+        except (BadZipFile, UnicodeDecodeError):
+            return issues + ['invalid workbook']
+        return issues
     try:
         text = content.decode('utf-8')
     except UnicodeDecodeError:

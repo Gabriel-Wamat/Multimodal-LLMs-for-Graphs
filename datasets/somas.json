@@ -1,0 +1,14 @@
+{
+ "gabarito": {
+  "arquivos": 1,
+  "sha256": "6f3fca8bb208a24b58352698af88717af861dab6898d865919e9591ec83195d8"
+ },
+ "dados": {
+  "arquivos": 5000,
+  "sha256": "4ab09e9752cbfc10eac245d22c013121653625b6e80021d2f72f0db738b67cba"
+ },
+ "imagens": {
+  "arquivos": 5000,
+  "sha256": "c4eab75a6bf55c36f42da02f6b5402d9b0616b735d1115ee94299e3f4a537315"
+ }
+}

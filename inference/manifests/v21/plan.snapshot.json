@@ -1,0 +1,728 @@
+{
+  "campaign": "apuana-v21",
+  "prompt_version": "v21",
+  "models": [
+    {
+      "slug": "qwen3-5-0-8b",
+      "repo_id": "Qwen/Qwen3.5-0.8B",
+      "weights_gb": 1.7,
+      "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--no-batch-invariance",
+        "--no-prefix-caching",
+        "--max-num-seqs",
+        "1"
+      ]
+    },
+    {
+      "slug": "llava-ov-0-5b",
+      "repo_id": "llava-hf/llava-onevision-qwen2-0.5b-ov-hf",
+      "weights_gb": 1.8,
+      "revision": "74dd0bf867a4cda7950c17663794267c60cf4b40",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "qwen3-vl-2b",
+      "repo_id": "Qwen/Qwen3-VL-2B-Instruct",
+      "weights_gb": 4.3,
+      "revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "qwen2-vl-2b",
+      "repo_id": "Qwen/Qwen2-VL-2B-Instruct",
+      "weights_gb": 4.4,
+      "revision": "1860c46f12b7449d0f5b426a7474ab715342bc65",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "qwen3-5-2b",
+      "repo_id": "Qwen/Qwen3.5-2B",
+      "weights_gb": 4.5,
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--no-batch-invariance",
+        "--no-prefix-caching",
+        "--max-num-seqs",
+        "1"
+      ]
+    },
+    {
+      "slug": "qwen2-5-vl-3b",
+      "repo_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "weights_gb": 7.5,
+      "revision": "66285546d2b821cf421d4f5eb2576359d3770cd3",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "qwen3-vl-4b",
+      "repo_id": "Qwen/Qwen3-VL-4B-Instruct",
+      "weights_gb": 8.9,
+      "revision": "ebb281ec70b05090aa6165b016eac8ec08e71b17",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "qwen3-5-4b",
+      "repo_id": "Qwen/Qwen3.5-4B",
+      "weights_gb": 9.3,
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--no-batch-invariance",
+        "--no-prefix-caching",
+        "--max-num-seqs",
+        "1"
+      ]
+    },
+    {
+      "slug": "llava-ov-1-5-4b",
+      "repo_id": "lmms-lab/LLaVA-OneVision-1.5-4B-Instruct",
+      "weights_gb": 9.5,
+      "revision": "ae6819dedee37f667accb33cd4bed14a14eec147",
+      "engine": "hf21",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "gemma-4-e2b",
+      "repo_id": "google/gemma-4-E2B-it",
+      "weights_gb": 10.2,
+      "revision": "4adf15748de9e1a0097b6274cee9c15836c41c37",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "llava-1-5-7b",
+      "repo_id": "llava-hf/llava-1.5-7b-hf",
+      "weights_gb": 14.1,
+      "revision": "b234b804b114d9e37bb655e11cbbb5f5e971b7a9",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.93"
+      ]
+    },
+    {
+      "slug": "llava-next-7b",
+      "repo_id": "llava-hf/llava-v1.6-vicuna-7b-hf",
+      "weights_gb": 14.1,
+      "revision": "c916e6cdcd760b4cecd1dd4907f84ac649f93b23",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.93"
+      ]
+    },
+    {
+      "slug": "gemma-4-e4b",
+      "repo_id": "google/gemma-4-E4B-it",
+      "weights_gb": 16.0,
+      "revision": "4ecc2ba63bcac23ba4a767fc87025b1450f84c9c",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.93"
+      ]
+    },
+    {
+      "slug": "llava-ov-7b",
+      "repo_id": "llava-hf/llava-onevision-qwen2-7b-ov-hf",
+      "weights_gb": 16.1,
+      "revision": "0d50680527681998e456c7b78950205bedd8a068",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.93"
+      ]
+    },
+    {
+      "slug": "qwen2-5-vl-7b",
+      "repo_id": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "weights_gb": 16.6,
+      "revision": "cc594898137f460bfe9f0759e9844b3ce807cfb5",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.93"
+      ]
+    },
+    {
+      "slug": "qwen2-vl-7b",
+      "repo_id": "Qwen/Qwen2-VL-7B-Instruct",
+      "weights_gb": 16.6,
+      "revision": "eed13092ef92e448dd6875b2a00151bd3f7db0ac",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.93"
+      ]
+    },
+    {
+      "slug": "llava-ov-1-5-8b",
+      "repo_id": "lmms-lab/LLaVA-OneVision-1.5-8B-Instruct",
+      "weights_gb": 17.1,
+      "revision": "e137910552d616eb0f7305147ca054311a90c542",
+      "engine": "hf21",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "qwen3-vl-8b",
+      "repo_id": "Qwen/Qwen3-VL-8B-Instruct",
+      "weights_gb": 17.5,
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 30,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.92"
+      ]
+    },
+    {
+      "slug": "qwen-vl-chat",
+      "repo_id": "Qwen/Qwen-VL-Chat",
+      "weights_gb": 19.3,
+      "revision": "f57cfbd358cb56b710d963669ad1bcfb44cdcdd8",
+      "engine": "hf21",
+      "gpus": 1,
+      "classes": [
+        "3090",
+        "A100"
+      ],
+      "min_mem_gib": 22,
+      "args": []
+    },
+    {
+      "slug": "qwen3-5-9b",
+      "repo_id": "Qwen/Qwen3.5-9B",
+      "weights_gb": 19.3,
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 30,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.92",
+        "--no-batch-invariance",
+        "--no-prefix-caching",
+        "--max-num-seqs",
+        "1"
+      ]
+    },
+    {
+      "slug": "gemma-4-12b",
+      "repo_id": "google/gemma-4-12B-it",
+      "weights_gb": 23.9,
+      "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "5090",
+        "A100"
+      ],
+      "min_mem_gib": 30,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.92"
+      ]
+    },
+    {
+      "slug": "llava-1-5-13b",
+      "repo_id": "llava-hf/llava-1.5-13b-hf",
+      "weights_gb": 26.7,
+      "revision": "5dda2880bda009266dda7c4baff660b95ca64540",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.92"
+      ]
+    },
+    {
+      "slug": "llava-next-13b",
+      "repo_id": "llava-hf/llava-v1.6-vicuna-13b-hf",
+      "weights_gb": 26.7,
+      "revision": "745cfbdb14dfeff9bcc6eb731937102e88ea3024",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.92"
+      ]
+    },
+    {
+      "slug": "gemma-4-26b-a4b",
+      "repo_id": "google/gemma-4-26B-A4B-it",
+      "weights_gb": 51.6,
+      "revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.92"
+      ]
+    },
+    {
+      "slug": "qwen3-5-27b",
+      "repo_id": "Qwen/Qwen3.5-27B",
+      "weights_gb": 55.6,
+      "revision": "81a287ca484a5e71148f5beb7f367bb5286d70f9",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.92",
+        "--no-batch-invariance",
+        "--no-prefix-caching",
+        "--max-num-seqs",
+        "1"
+      ]
+    },
+    {
+      "slug": "qwen3-vl-30b-a3b",
+      "repo_id": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+      "weights_gb": 62.1,
+      "revision": "9c4b90e1e4ba969fd3b5378b57d966d725f1b86c",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.95",
+        "--max-num-batched-tokens",
+        "4096",
+        "--max-num-seqs",
+        "128"
+      ]
+    },
+    {
+      "slug": "gemma-4-31b",
+      "repo_id": "google/gemma-4-31B-it",
+      "weights_gb": 62.5,
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.95",
+        "--max-num-batched-tokens",
+        "4096",
+        "--max-num-seqs",
+        "128"
+      ]
+    },
+    {
+      "slug": "qwen3-vl-32b",
+      "repo_id": "Qwen/Qwen3-VL-32B-Instruct",
+      "weights_gb": 66.7,
+      "revision": "0cfaf48183f594c314753d30a4c4974bc75f3ccb",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.95",
+        "--max-num-batched-tokens",
+        "4096",
+        "--max-num-seqs",
+        "128"
+      ]
+    },
+    {
+      "slug": "qwen2-5-vl-32b",
+      "repo_id": "Qwen/Qwen2.5-VL-32B-Instruct",
+      "weights_gb": 68.3,
+      "revision": "7cfb30d71a1f4f49a57592323337a4a4727301da",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.95",
+        "--max-num-batched-tokens",
+        "4096",
+        "--max-num-seqs",
+        "128"
+      ]
+    },
+    {
+      "slug": "llava-next-34b",
+      "repo_id": "llava-hf/llava-v1.6-34b-hf",
+      "weights_gb": 69.5,
+      "revision": "84e4488fffae48f9da316ec31288b7c03f102ec7",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "4096",
+        "--gpu-memory-utilization",
+        "0.95",
+        "--max-num-batched-tokens",
+        "4096",
+        "--max-num-seqs",
+        "128"
+      ]
+    },
+    {
+      "slug": "qwen3-5-35b-a3b",
+      "repo_id": "Qwen/Qwen3.5-35B-A3B",
+      "weights_gb": 71.9,
+      "revision": "2508b2437e382c605eb0fc52b83f5545960f6b4a",
+      "engine": "vllm",
+      "gpus": 1,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.95",
+        "--max-num-batched-tokens",
+        "4096",
+        "--max-num-seqs",
+        "128",
+        "--no-batch-invariance",
+        "--no-prefix-caching",
+        "--max-num-seqs",
+        "1"
+      ]
+    },
+    {
+      "slug": "llava-ov-72b",
+      "repo_id": "llava-hf/llava-onevision-qwen2-72b-ov-hf",
+      "weights_gb": 146.4,
+      "revision": "027d17e31fcc3f39c496a45a4cc384113b341dd5",
+      "engine": "vllm",
+      "gpus": 2,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--tensor-parallel-size",
+        "2",
+        "--max-model-len",
+        "16384",
+        "--gpu-memory-utilization",
+        "0.965",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "64"
+      ]
+    },
+    {
+      "slug": "qwen2-5-vl-72b",
+      "repo_id": "Qwen/Qwen2.5-VL-72B-Instruct",
+      "weights_gb": 146.8,
+      "revision": "89c86200743eec961a297729e7990e8f2ddbc4c5",
+      "engine": "vllm",
+      "gpus": 2,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--tensor-parallel-size",
+        "2",
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.965",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "64"
+      ]
+    },
+    {
+      "slug": "qwen2-vl-72b",
+      "repo_id": "Qwen/Qwen2-VL-72B-Instruct",
+      "weights_gb": 146.8,
+      "revision": "2ac26c967836fbb5729c709ad8f8b5548e1f88aa",
+      "engine": "vllm",
+      "gpus": 2,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "args": [
+        "--tensor-parallel-size",
+        "2",
+        "--max-model-len",
+        "8192",
+        "--gpu-memory-utilization",
+        "0.965",
+        "--max-num-batched-tokens",
+        "2048",
+        "--max-num-seqs",
+        "64"
+      ]
+    },
+    {
+      "slug": "qwen3-5-122b-a10b",
+      "repo_id": "Qwen/Qwen3.5-122B-A10B",
+      "weights_gb": 250.2,
+      "revision": "dc4d348443bc740c68e2d77492492c11606384d5",
+      "engine": "vllm",
+      "gpus": 4,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "deferred": true,
+      "args": [
+        "--tensor-parallel-size",
+        "4",
+        "--max-model-len",
+        "8192",
+        "--no-batch-invariance",
+        "--no-prefix-caching",
+        "--max-num-seqs",
+        "1"
+      ]
+    },
+    {
+      "slug": "qwen3-5-397b-a17b",
+      "repo_id": "Qwen/Qwen3.5-397B-A17B-FP8",
+      "weights_gb": 406.2,
+      "revision": "ea5b4f81096f3901c91dea97f81324302495781d",
+      "engine": "vllm",
+      "gpus": 4,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "deferred": true,
+      "args": [
+        "--tensor-parallel-size",
+        "4",
+        "--max-model-len",
+        "8192",
+        "--no-batch-invariance",
+        "--no-prefix-caching",
+        "--max-num-seqs",
+        "1"
+      ]
+    },
+    {
+      "slug": "qwen3-vl-235b-a22b",
+      "repo_id": "Qwen/Qwen3-VL-235B-A22B-Instruct",
+      "weights_gb": 471.3,
+      "revision": "710c13861be6c466e66de3f484069440b8f31389",
+      "engine": "vllm",
+      "gpus": 4,
+      "classes": [
+        "A100"
+      ],
+      "min_mem_gib": 75,
+      "deferred": true,
+      "args": [
+        "--tensor-parallel-size",
+        "4",
+        "--max-model-len",
+        "8192"
+      ]
+    }
+  ]
+}

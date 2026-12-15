@@ -1,0 +1,163 @@
+{
+  "created_unix_s": 1797175397.444445,
+  "protocol_digest": "15e09c315d2fe3cb9013bb72aa444e8539bfef6bcf190bb3e04e9e58dbe880e1",
+  "runtime": {
+    "disable_log_stats": true,
+    "dtype": "auto",
+    "enable_prefix_caching": true,
+    "enforce_eager": false,
+    "generation_config": "vllm",
+    "gpu_memory_utilization": 0.92,
+    "limit_mm_per_prompt": {
+      "image": 1
+    },
+    "logprobs_mode": "processed_logprobs",
+    "max_model_len": 8192,
+    "max_num_batched_tokens": 8192,
+    "max_num_seqs": 256,
+    "pipeline_parallel_size": 1,
+    "seed": 42,
+    "tensor_parallel_size": 1,
+    "trust_remote_code": false
+  },
+  "scientific": {
+    "attention_backend": "AttentionBackendEnum.TRITON_ATTN",
+    "batch_invariant": true,
+    "campaign": "apuana-v21",
+    "cpu_offload_gb": 0.0,
+    "dataset_sha256": "95f87abb447271ba22907330439ac3219004505d079e661e4a0c1efda674dea9",
+    "engine": "vllm-offline-v21.1",
+    "engine_sha256": "732ed50f0a610eceaa3c3109d5fde1b807932444d285c636dae31a958afb0352",
+    "eos_token_ids": [
+      1,
+      50,
+      106
+    ],
+    "generation_config": {
+      "_from_model_config": null,
+      "assistant_confidence_threshold": null,
+      "assistant_early_exit": null,
+      "assistant_ensemble_weight": null,
+      "assistant_lookbehind": null,
+      "bad_words_ids": null,
+      "begin_suppress_tokens": null,
+      "bos_token_id": 2,
+      "cache_config": null,
+      "cache_implementation": null,
+      "compile_config": null,
+      "constraints": null,
+      "continuous_batching_config": null,
+      "decoder_start_token_id": null,
+      "disable_compile": null,
+      "diversity_penalty": null,
+      "do_sample": true,
+      "dola_layers": null,
+      "early_stopping": null,
+      "encoder_no_repeat_ngram_size": null,
+      "encoder_repetition_penalty": null,
+      "eos_token_id": [
+        1,
+        106,
+        50
+      ],
+      "epsilon_cutoff": null,
+      "eta_cutoff": null,
+      "exponential_decay_length_penalty": null,
+      "force_words_ids": null,
+      "forced_bos_token_id": null,
+      "forced_eos_token_id": null,
+      "guidance_scale": null,
+      "is_assistant": null,
+      "length_penalty": null,
+      "low_memory": null,
+      "max_cache_len": null,
+      "max_length": null,
+      "max_matching_ngram_size": null,
+      "max_new_tokens": null,
+      "max_time": null,
+      "min_length": null,
+      "min_new_tokens": null,
+      "min_p": null,
+      "no_repeat_ngram_size": null,
+      "num_assistant_tokens": null,
+      "num_assistant_tokens_schedule": null,
+      "num_beam_groups": null,
+      "num_beams": null,
+      "num_return_sequences": null,
+      "output_attentions": null,
+      "output_hidden_states": null,
+      "output_logits": null,
+      "output_scores": null,
+      "pad_token_id": 0,
+      "penalty_alpha": null,
+      "prefill_chunk_size": null,
+      "prompt_lookup_num_tokens": null,
+      "remove_invalid_values": null,
+      "renormalize_logits": null,
+      "repetition_penalty": null,
+      "return_dict_in_generate": null,
+      "sequence_bias": null,
+      "speculation_type": null,
+      "stop_strings": null,
+      "suppress_tokens": [
+        258883,
+        258882
+      ],
+      "target_lookbehind": null,
+      "temperature": 1.0,
+      "token_healing": null,
+      "top_h": null,
+      "top_k": 64,
+      "top_p": 0.95,
+      "transformers_version": "5.18.0",
+      "trust_remote_code": false,
+      "typical_p": null,
+      "use_cache": null,
+      "use_mtp": null,
+      "watermarking_config": null
+    },
+    "gpu_class": [
+      "NVIDIA A100 80GB PCIe"
+    ],
+    "gpu_count": 1,
+    "model_dtype": "torch.bfloat16",
+    "packages": {
+      "torch": "2.13.0+cu130",
+      "transformers": "5.18.0",
+      "vllm": "0.32.0"
+    },
+    "processor_class": "Gemma4UnifiedProcessor",
+    "prompt": {
+      "formats": {
+        "faixa": "faixa no formato X a Y",
+        "lista": "lista de nomes separados por vírgula, na ordem pedida",
+        "opção": "apenas um dos valores citados na pergunta"
+      },
+      "sha256": "2aaf774299126763b3507b52fab63e9906218c92a1d974149d3692df980cb688",
+      "template": "{question}\nResponda diretamente em português. Formato da resposta: {fmt}.",
+      "version": "v21"
+    },
+    "repo_id": "google/gemma-4-12B-it",
+    "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "sampling": {
+      "detokenize": false,
+      "ignore_eos": true,
+      "logit_bias": {
+        "258882": -Infinity,
+        "258883": -Infinity
+      },
+      "logprobs": 2,
+      "max_tokens": 48,
+      "n": 1,
+      "skip_special_tokens": true,
+      "stop_token_ids": [
+        1,
+        50,
+        106
+      ],
+      "temperature": 0.0
+    },
+    "template_sha256": "1ae50c25a46588b30b82c4d519360cb8e8184b621b32213710ee40e600bea5b5",
+    "tensor_parallel_size": 1
+  }
+}

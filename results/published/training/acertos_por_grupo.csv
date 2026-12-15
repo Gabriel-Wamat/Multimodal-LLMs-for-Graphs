@@ -1,0 +1,20 @@
+﻿agrupamento,grupo,n,llava_clip_single,llava_clip_double,llava_clip_dino,qwen_clip_single,qwen_clip_double,qwen_clip_dino
+tipo,Barras,540,84,89,88,83,80,77
+tipo,Boxplot,540,150,141,157,158,151,140
+tipo,Dispersão,540,182,194,195,177,190,182
+tipo,Histograma,473,91,88,84,85,82,86
+tipo,Linhas,540,115,113,125,122,140,145
+tipo,Pizza,540,156,155,135,92,129,135
+nivel,N1,1080,244,245,220,194,204,209
+nivel,N2,1013,348,343,355,315,377,370
+nivel,N3,1080,186,192,209,208,191,186
+formato,ano,180,25,25,35,33,25,31
+formato,categoria,321,65,58,67,50,62,55
+formato,faixa,120,2,3,6,3,3,3
+formato,lista,120,0,0,0,0,0,0
+formato,número,1440,308,311,314,313,301,302
+formato,número inteiro,452,133,138,104,98,105,101
+formato,sim/não,360,192,192,198,163,204,203
+formato,sobe/cai,60,21,21,21,21,38,39
+formato,sobe/cai/não muda,60,24,24,24,24,24,24
+formato,"−0,9 / −0,5 / 0 / 0,5 / 0,9",60,8,8,15,12,10,7

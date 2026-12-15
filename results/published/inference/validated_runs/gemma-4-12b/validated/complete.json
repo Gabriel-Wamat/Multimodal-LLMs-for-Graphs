@@ -1,0 +1,7 @@
+{
+  "metrics_sha256": "605d1fa58bfc8be76ef0f5143e611830336ff1fb28c6c08ff5520ab092325acd",
+  "predictions_sha256": "7c9ecb198d7d1f4a207fdbf2f0806803e5e491d43ff37a0d11666a519efe2f69",
+  "scores_sha256": "eb00cb3b100d539b47185fa4e620dfaa6f3a116d0433ca236cce69e79bb10dd4",
+  "slug": "gemma-4-12b",
+  "validated_unix_s": 1797177224.0995312
+}

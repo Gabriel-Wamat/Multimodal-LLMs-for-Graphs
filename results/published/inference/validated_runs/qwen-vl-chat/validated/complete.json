@@ -1,0 +1,7 @@
+{
+  "metrics_sha256": "d37b02dbe7d2723ad4114202c1e5cc9f4d403b886c8dbbe869ab24434867b03c",
+  "predictions_sha256": "441d79bea2af311dc3620f55de130845a53dadbcb998849bda34fedc76da8ac0",
+  "scores_sha256": "e7d547d2ef58aacce6c95aed0c812e49d33723cffa53e8cb12516a80c9062e9a",
+  "slug": "qwen-vl-chat",
+  "validated_unix_s": 1797172113.226457
+}

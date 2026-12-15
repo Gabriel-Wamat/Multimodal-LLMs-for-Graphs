@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conferência do gabarito</title>
+<style>
+  :root {
+    --fundo: #f5f6f8; --painel: #ffffff; --borda: #e2e5ea; --texto: #1c222b; --suave: #5e6a79;
+    --ok: #1d8a4b; --ok-fundo: #ebf7f0; --ok-borda: #a9dcbf;
+    --erro: #c62828; --erro-fundo: #fdeeee; --erro-borda: #f1b3b3;
+    --n1: #2f6fde; --n2: #8650d6; --n3: #d27a1f;
+    --sombra: 0 1px 2px rgba(16, 24, 40, .05), 0 1px 3px rgba(16, 24, 40, .07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fundo: #0f1318; --painel: #171c23; --borda: #2a313b; --texto: #e6eaef; --suave: #98a4b3;
+      --ok-fundo: #132a1d; --ok-borda: #2a6a45; --erro-fundo: #2d1616; --erro-borda: #7a2c2c; --sombra: none;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--texto);
+         font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--painel); border-bottom: 1px solid var(--borda);
+           padding: 10px 20px; display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  .sub { color: var(--suave); font-size: 12.5px; }
+  .progresso { flex: 1 1 240px; min-width: 200px; }
+  .barra { height: 8px; background: var(--borda); border-radius: 99px; overflow: hidden; margin-bottom: 4px; }
+  .barra > div { height: 100%; width: 0; background: var(--ok); transition: width .2s; }
+  .controles { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  select, input[type=text], button, textarea { font: inherit; color: inherit; }
+  select, input[type=text] { background: var(--painel); border: 1px solid var(--borda); border-radius: 8px; padding: 6px 10px; }
+  button { cursor: pointer; background: var(--painel); border: 1px solid var(--borda); border-radius: 8px; padding: 6px 12px; }
+  button:hover { border-color: var(--suave); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--n1); outline-offset: 1px; }
+  .primario { background: var(--texto); color: var(--painel); border-color: var(--texto); }
+  main { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(380px, 1fr); gap: 20px;
+         padding: 20px; max-width: 1840px; margin: 0 auto; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } .grafico { position: static; } }
+  .cartao { background: var(--painel); border: 1px solid var(--borda); border-radius: 12px; box-shadow: var(--sombra); }
+  .grafico { padding: 14px; position: sticky; top: 84px; align-self: start; }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .gid { font-weight: 650; font-size: 17px; margin-right: 4px; }
+  .tag { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 99px; margin-left: 4px;
+         background: var(--fundo); color: var(--suave); border: 1px solid var(--borda); }
+  .nav { display: flex; align-items: center; gap: 8px; }
+  .imagem { display: flex; justify-content: center; background: var(--fundo); border-radius: 8px; padding: 8px; }
+  .imagem img { max-width: 100%; max-height: calc(100vh - 250px); object-fit: contain; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--suave); }
+  table { border-collapse: collapse; margin-top: 8px; font-size: 13px; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { border-bottom: 1px solid var(--borda); padding: 4px 8px; text-align: left; }
+  th { color: var(--suave); font-weight: 600; }
+  .resumo-grafico { margin: 0 0 10px; }
+  .perguntas { display: flex; flex-direction: column; gap: 10px; }
+  .q { padding: 13px 16px; transition: background .15s, border-color .15s; }
+  .q.certo { background: var(--ok-fundo); border-color: var(--ok-borda); }
+  .q.errado { background: var(--erro-fundo); border-color: var(--erro-borda); }
+  .q-topo { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .nivel { font-size: 11.5px; font-weight: 700; color: #fff; border-radius: 6px; padding: 1px 7px; margin-right: 6px; }
+  .N1 { background: var(--n1); } .N2 { background: var(--n2); } .N3 { background: var(--n3); }
+  .pid { color: var(--suave); font-size: 12px; }
+  .enunciado { font-weight: 600; margin: 8px 0 6px; }
+  .resposta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+  .valor { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .aceita { color: var(--suave); font-size: 12.5px; }
+  .conferir { color: var(--suave); font-size: 13px; margin-top: 6px; }
+  .conferir b { color: var(--texto); font-weight: 600; }
+  .botoes { display: flex; gap: 6px; flex-shrink: 0; }
+  .botoes button { padding: 4px 10px; }
+  .botoes button.certo[aria-pressed=true] { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .botoes button.errado[aria-pressed=true] { background: var(--erro); border-color: var(--erro); color: #fff; }
+  textarea { width: 100%; margin-top: 8px; border: 1px solid var(--borda); border-radius: 8px; padding: 6px 8px;
+             background: var(--painel); min-height: 52px; resize: vertical; }
+  .rodape { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+            color: var(--suave); font-size: 12.5px; margin-top: 12px; }
+  kbd { border: 1px solid var(--borda); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font-size: 12px;
+        background: var(--painel); }
+  .vazio { padding: 40px; text-align: center; color: var(--suave); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Conferência do gabarito</h1>
+    <div class="sub" id="resumo"></div>
+  </div>
+  <div class="progresso">
+    <div class="barra"><div id="barra"></div></div>
+    <div class="sub" id="contagem"></div>
+  </div>
+  <div class="controles">
+    <select id="f-tipo" aria-label="Tipo de gráfico"></select>
+    <select id="f-estilo" aria-label="Estilo"></select>
+    <select id="f-status" aria-label="Quais gráficos mostrar">
+      <option value="todos">Todos os gráficos</option>
+      <option value="pendentes">Com respostas pendentes</option>
+      <option value="erros">Com resposta errada</option>
+    </select>
+    <input type="text" id="ir" placeholder="Ir para (ex.: BAR-017)" size="17" aria-label="Ir para um gráfico">
+    <button id="exportar" title="Baixa um CSV com tudo o que já foi conferido">Exportar CSV</button>
+    <button id="importar" title="Recupera uma conferência exportada antes">Importar CSV</button>
+    <input type="file" id="arquivo" accept=".csv,text/csv" hidden>
+  </div>
+</header>
+
+<main>
+  <section class="cartao grafico" aria-label="Gráfico">
+    <div class="topo">
+      <div><span class="gid" id="gid"></span><span class="tag" id="gtipo"></span><span class="tag" id="gestilo"></span></div>
+      <div class="nav">
+        <button id="anterior" title="Gráfico anterior (←)">← Anterior</button>
+        <span class="sub" id="posicao"></span>
+        <button id="proximo" title="Próximo gráfico (→)">Próximo →</button>
+      </div>
+    </div>
+    <a class="imagem" id="link-img" target="_blank" title="Abrir a imagem em tamanho real"><img id="img" alt=""></a>
+    <details id="detalhes"><summary>Dados do gráfico</summary><div id="tabela"></div></details>
+  </section>
+
+  <section aria-label="Perguntas e respostas">
+    <div class="sub resumo-grafico" id="resumo-grafico"></div>
+    <div class="perguntas" id="perguntas"></div>
+    <div class="rodape">
+      <span><kbd>←</kbd> <kbd>→</kbd> trocam de gráfico · <kbd>Enter</kbd> marca as pendentes como certas e avança</span>
+      <button class="primario" id="tudo-certo">Marcar pendentes como certas e avançar</button>
+    </div>
+  </section>
+</main>
+
+<script id="dados-json" type="application/json">/*__DADOS__*/</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("dados-json").textContent);
+const CHAVE = "gabarito-conferencia-v1";
+const CHAVE_POS = "gabarito-conferencia-posicao-v1";
+const $ = (id) => document.getElementById(id);
+
+const itensDe = new Map();
+for (const it of D.itens) {
+  if (!itensDe.has(it.g)) itensDe.set(it.g, []);
+  itensDe.get(it.g).push(it);
+}
+const ordem = D.graficos.map((g) => g.id);
+const infoDe = new Map(D.graficos.map((g) => [g.id, g]));
+
+function ler(chave) { try { return JSON.parse(localStorage.getItem(chave)); } catch (e) { return null; } }
+function gravar(chave, valor) { try { localStorage.setItem(chave, JSON.stringify(valor)); } catch (e) { /* sem armazenamento */ } }
+
+let marcas = ler(CHAVE) || {};          // id do item → { s: "certo" | "errado", n: observação, t: data }
+const pos = ler(CHAVE_POS) || {};
+let atual = ordem.includes(pos.g) ? pos.g : ordem[0];
+
+function el(tag, classe, texto) {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+const fmt = (n) => n.toLocaleString("pt-BR");
+
+// ---------------------------------------------------------------- filtros
+function preencherFiltros() {
+  const tipo = $("f-tipo"), estilo = $("f-estilo");
+  tipo.append(new Option("Todos os tipos", "todos"));
+  D.tipos.forEach((t) => tipo.append(new Option(t, t)));
+  estilo.append(new Option("Todos os estilos", "todos"));
+  D.estilos.forEach((s) => estilo.append(new Option(s, s)));
+  tipo.value = pos.tipo || "todos";
+  estilo.value = pos.estilo || "todos";
+  $("f-status").value = pos.status || "todos";
+}
+function passa(gid) {
+  const g = infoDe.get(gid);
+  const tipo = $("f-tipo").value, estilo = $("f-estilo").value, status = $("f-status").value;
+  if (tipo !== "todos" && g.tipo !== tipo) return false;
+  if (estilo !== "todos" && g.estilo !== estilo) return false;
+  const its = itensDe.get(gid);
+  if (status === "pendentes") return its.some((it) => !marcas[it.i]);
+  if (status === "erros") return its.some((it) => marcas[it.i] && marcas[it.i].s === "errado");
+  return true;
+}
+function filtrados() { return ordem.filter(passa); }
+
+// ---------------------------------------------------------------- navegação
+function vizinho(passo) {
+  let k = ordem.indexOf(atual);
+  for (let n = 0; n < ordem.length; n++) {
+    k = (k + passo + ordem.length) % ordem.length;
+    if (passa(ordem[k])) return ordem[k];
+  }
+  return null;
+}
+function ir(gid) { atual = gid; salvarPosicao(); desenhar(); window.scrollTo({ top: 0 }); }
+function salvarPosicao() {
+  gravar(CHAVE_POS, { g: atual, tipo: $("f-tipo").value, estilo: $("f-estilo").value, status: $("f-status").value });
+}
+function aoFiltrar() {
+  if (!passa(atual)) { const lista = filtrados(); if (lista.length) atual = lista[0]; }
+  salvarPosicao(); desenhar();
+}
+
+// ---------------------------------------------------------------- marcação
+function marcar(it, status) {
+  const antes = marcas[it.i];
+  if (antes && antes.s === status) delete marcas[it.i];          // clicar de novo desfaz
+  else marcas[it.i] = { s: status, n: (antes && antes.n) || "", t: new Date().toISOString() };
+  gravar(CHAVE, marcas);
+  desenhar();
+}
+function pendentesCertasEAvancar() {
+  for (const it of itensDe.get(atual)) {
+    if (!marcas[it.i]) marcas[it.i] = { s: "certo", n: "", t: new Date().toISOString() };
+  }
+  gravar(CHAVE, marcas);
+  const prox = vizinho(1);
+  if (prox && prox !== atual) ir(prox); else desenhar();
+}
+
+// ---------------------------------------------------------------- desenho
+function desenharProgresso() {
+  const total = D.itens.length;
+  let feitas = 0, erros = 0;
+  for (const id in marcas) { feitas++; if (marcas[id].s === "errado") erros++; }
+  $("barra").style.width = (100 * feitas / total).toFixed(2) + "%";
+  $("contagem").textContent = `${fmt(feitas)} de ${fmt(total)} respostas conferidas` +
+    (erros ? ` · ${fmt(erros)} marcada${erros > 1 ? "s" : ""} como errada${erros > 1 ? "s" : ""}` : "");
+}
+
+function desenharTabela(gid) {
+  const t = D.tabelas[gid], caixa = $("tabela");
+  caixa.replaceChildren();
+  const tab = el("table"), cab = el("tr");
+  t.colunas.forEach((c) => cab.append(el("th", null, c)));
+  tab.append(cab);
+  t.linhas.forEach((l) => { const tr = el("tr"); l.forEach((v) => tr.append(el("td", null, v))); tab.append(tr); });
+  caixa.append(tab);
+}
+
+function cartao(it) {
+  const m = marcas[it.i];
+  const c = el("article", "cartao q" + (m ? " " + m.s : ""));
+  const topo = el("div", "q-topo");
+  const esq = el("div");
+  esq.append(el("span", "nivel " + it.n, it.n), el("span", "pid", it.p.slice(4)));
+  const botoes = el("div", "botoes");
+  for (const [status, rotulo] of [["certo", "✓ Certo"], ["errado", "✗ Errado"]]) {
+    const b = el("button", status, rotulo);
+    b.setAttribute("aria-pressed", String(!!m && m.s === status));
+    b.addEventListener("click", () => marcar(it, status));
+    botoes.append(b);
+  }
+  topo.append(esq, botoes);
+
+  const resp = el("div", "resposta");
+  resp.append(el("span", "valor", it.r),
+              el("span", "aceita", it.k === "±5%" ? `aceita de ${it.a} (±5%)` : "resposta exata"));
+  const conferir = el("div", "conferir");
+  conferir.append(el("b", null, "Como conferir: "), document.createTextNode(it.c));
+  c.append(topo, el("div", "enunciado", it.q), resp, conferir);
+
+  if (m && (m.s === "errado" || m.n)) {
+    const nota = el("textarea");
+    nota.placeholder = "O que está errado? (fica salvo e vai junto no CSV)";
+    nota.value = m.n || "";
+    nota.addEventListener("input", () => { marcas[it.i].n = nota.value; gravar(CHAVE, marcas); });
+    c.append(nota);
+  }
+  return c;
+}
+
+function desenhar() {
+  const lista = filtrados();
+  desenharProgresso();
+  if (!lista.length) {
+    $("perguntas").replaceChildren(el("div", "cartao vazio", "Nenhum gráfico com esses filtros."));
+    $("resumo-grafico").textContent = "";
+    $("posicao").textContent = "0 de 0";
+    return;
+  }
+  if (!lista.includes(atual)) atual = lista[0];
+  const g = infoDe.get(atual), its = itensDe.get(atual);
+  $("gid").textContent = atual;
+  $("gtipo").textContent = g.tipo;
+  $("gestilo").textContent = "estilo " + g.estilo;
+  $("posicao").textContent = `${fmt(lista.indexOf(atual) + 1)} de ${fmt(lista.length)}`;
+  const img = $("img"), arquivo = `graficos/${atual}.png`;
+  if (img.getAttribute("src") !== arquivo) {
+    img.style.visibility = "hidden";               // nunca mostrar o gráfico anterior com as perguntas do novo
+    img.src = arquivo;
+  }
+  img.alt = `Gráfico ${atual}`;
+  $("link-img").href = arquivo;
+  const prox = vizinho(1);
+  if (prox) new Image().src = `graficos/${prox}.png`;   // já carrega o próximo
+  desenharTabela(atual);
+
+  const feitas = its.filter((it) => marcas[it.i]).length;
+  const erradas = its.filter((it) => marcas[it.i] && marcas[it.i].s === "errado").length;
+  $("resumo-grafico").textContent = `${its.length} perguntas neste gráfico · ${feitas} conferidas` +
+    (erradas ? ` · ${erradas} com erro` : "");
+  $("perguntas").replaceChildren(...its.map(cartao));
+}
+
+// ---------------------------------------------------------------- CSV
+function csvCampo(v) { const s = String(v ?? ""); return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+function exportar() {
+  const porId = new Map(D.itens.map((it) => [it.i, it]));
+  const linhas = [["item", "grafico", "pergunta", "status", "observacao", "data"].join(";")];
+  for (const id of Object.keys(marcas).sort()) {
+    const it = porId.get(id), m = marcas[id];
+    if (!it) continue;
+    linhas.push([id, it.g, it.p, m.s, m.n || "", m.t || ""].map(csvCampo).join(";"));
+  }
+  const blob = new Blob(["﻿" + linhas.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = el("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "conferencia_gabarito.csv";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function lerCsv(texto) {
+  const linhas = [];
+  let campo = "", linha = [], aspas = false;
+  for (let k = 0; k < texto.length; k++) {
+    const ch = texto[k];
+    if (aspas) {
+      if (ch === '"' && texto[k + 1] === '"') { campo += '"'; k++; }
+      else if (ch === '"') aspas = false;
+      else campo += ch;
+    } else if (ch === '"') aspas = true;
+    else if (ch === ";") { linha.push(campo); campo = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && texto[k + 1] === "\n") k++;
+      linha.push(campo); linhas.push(linha); linha = []; campo = "";
+    } else campo += ch;
+  }
+  if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
+  return linhas;
+}
+function importar(arquivo) {
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    const linhas = lerCsv(String(leitor.result).replace(/^﻿/, ""));
+    const cab = linhas.shift() || [];
+    const col = (nome) => cab.indexOf(nome);
+    const ids = new Set(D.itens.map((it) => it.i));
+    let n = 0;
+    for (const l of linhas) {
+      const id = l[col("item")], s = l[col("status")];
+      if (ids.has(id) && (s === "certo" || s === "errado")) {
+        marcas[id] = { s, n: l[col("observacao")] || "", t: l[col("data")] || new Date().toISOString() };
+        n++;
+      }
+    }
+    gravar(CHAVE, marcas);
+    desenhar();
+    alert(`${fmt(n)} respostas recuperadas do arquivo.`);
+  };
+  leitor.readAsText(arquivo, "utf-8");
+}
+
+// ---------------------------------------------------------------- eventos
+preencherFiltros();
+$("resumo").textContent = `${fmt(ordem.length)} gráficos · ${fmt(D.itens.length)} respostas`;
+["f-tipo", "f-estilo", "f-status"].forEach((id) => $(id).addEventListener("change", aoFiltrar));
+// depois do clique o botão perde o foco, para o Enter seguinte valer como atalho
+$("anterior").addEventListener("click", (e) => { e.currentTarget.blur(); const v = vizinho(-1); if (v) ir(v); });
+$("proximo").addEventListener("click", (e) => { e.currentTarget.blur(); const v = vizinho(1); if (v) ir(v); });
+$("tudo-certo").addEventListener("click", (e) => { e.currentTarget.blur(); pendentesCertasEAvancar(); });
+$("exportar").addEventListener("click", exportar);
+$("importar").addEventListener("click", () => $("arquivo").click());
+$("arquivo").addEventListener("change", (e) => { if (e.target.files[0]) importar(e.target.files[0]); e.target.value = ""; });
+$("img").addEventListener("load", (e) => { e.target.style.visibility = "visible"; });
+$("img").addEventListener("error", (e) => { e.target.style.visibility = "visible"; });
+$("ir").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  e.stopPropagation();                             // este Enter não é o atalho de "pendentes certas"
+  const m = e.target.value.trim().toUpperCase().match(/^([A-Z]{3})-?0*(\d{1,3})/);
+  const gid = m ? `${m[1]}-${m[2].padStart(3, "0")}` : null;
+  if (gid && infoDe.has(gid)) {
+    $("f-tipo").value = "todos"; $("f-estilo").value = "todos"; $("f-status").value = "todos";
+    e.target.value = ""; e.target.blur(); ir(gid);
+  } else e.target.select();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.defaultPrevented || ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.key === "ArrowRight") { const v = vizinho(1); if (v) ir(v); e.preventDefault(); }
+  else if (e.key === "ArrowLeft") { const v = vizinho(-1); if (v) ir(v); e.preventDefault(); }
+  else if (e.key === "Enter" && document.activeElement.tagName !== "BUTTON") { pendentesCertasEAvancar(); e.preventDefault(); }
+});
+desenhar();
+</script>
+</body>
+</html>

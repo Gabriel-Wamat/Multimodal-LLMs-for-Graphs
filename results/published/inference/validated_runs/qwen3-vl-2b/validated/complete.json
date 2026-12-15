@@ -1,0 +1,7 @@
+{
+  "metrics_sha256": "9ff0a42159fee5955141c93141177c9c0497e32b05790d25c5d5031f0acb193b",
+  "predictions_sha256": "c4bc56dddb9c4ab39a2bb3616993a4210c75058a0a03000cde9f74f55251a144",
+  "scores_sha256": "b7022e7b195d0957f9bd5f375071566f4a19d211aac990ae84f9be4ad359043d",
+  "slug": "qwen3-vl-2b",
+  "validated_unix_s": 1797062422.8474045
+}

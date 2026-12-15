@@ -1,0 +1,16 @@
+﻿primeiro,segundo,ambos_acertam,ambos_erram,so_primeiro,so_segundo,saldo_segundo
+llava_clip_single,llava_clip_double,626,2241,152,154,2
+llava_clip_single,llava_clip_dino,610,2221,168,174,6
+llava_clip_single,qwen_clip_single,493,2171,285,224,-61
+llava_clip_single,qwen_clip_double,493,2116,285,279,-6
+llava_clip_single,qwen_clip_dino,505,2135,273,260,-13
+llava_clip_double,llava_clip_dino,561,2170,219,223,4
+llava_clip_double,qwen_clip_single,445,2121,335,272,-63
+llava_clip_double,qwen_clip_double,495,2116,285,277,-8
+llava_clip_double,qwen_clip_dino,500,2128,280,265,-15
+llava_clip_dino,qwen_clip_single,480,2152,304,237,-67
+llava_clip_dino,qwen_clip_double,463,2080,321,309,-12
+llava_clip_dino,qwen_clip_dino,488,2112,296,277,-19
+qwen_clip_single,qwen_clip_double,345,2029,372,427,55
+qwen_clip_single,qwen_clip_dino,361,2052,356,404,48
+qwen_clip_double,qwen_clip_dino,661,2297,111,104,-7
